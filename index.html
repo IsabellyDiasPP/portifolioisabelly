@@ -241,19 +241,17 @@ O conceito “Quem entende de acabamento, não ignora o detalhe” relaciona o c
 <article class="projeto reveal">
 <div class="projeto-carousel">
 <div class="carousel-track">
-<div class="carousel-slide active"><img class="slide-img" alt="Fotolivro — imagem 1" src="IMG/Out of home (11).png" loading="lazy" decoding="async"/></div>
-<div class="carousel-slide"><img class="slide-img" alt="Fotolivro — imagem 2" src="IMG/Out of home (12).png" loading="lazy" decoding="async"/></div>
-<div class="carousel-slide"><img class="slide-img" alt="Fotolivro — imagem 3" src="IMG/Out of home (13).png" loading="lazy" decoding="async"/></div>
-<div class="carousel-slide"><img class="slide-img" alt="Fotolivro — imagem 4" src="IMG/Out of home (14).png" loading="lazy" decoding="async"/></div>
-<div class="carousel-slide"><img class="slide-img" alt="Fotolivro — imagem 5" src="IMG/Out of home (15).png" loading="lazy" decoding="async"/></div>
-<div class="carousel-slide"><img class="slide-img" alt="Fotolivro — imagem 6" src="IMG/Out of home (16).png" loading="lazy" decoding="async"/></div>
-<div class="carousel-slide"><img class="slide-img" alt="Fotolivro — imagem 7" src="IMG/Out of home (17).png" loading="lazy" decoding="async"/></div>
-<div class="carousel-slide"><img class="slide-img" alt="Fotolivro — imagem 8" src="IMG/Out of home (18).png" loading="lazy" decoding="async"/></div>
-<div class="carousel-slide"><img class="slide-img" alt="Fotolivro — imagem 9" src="IMG/Out of home (19).png" loading="lazy" decoding="async"/></div>
-<div class="carousel-slide"><img class="slide-img" alt="Fotolivro — imagem 10" src="IMG/Out of home (20).png" loading="lazy" decoding="async"/></div>
-<div class="carousel-slide"><img class="slide-img" alt="Fotolivro — imagem 11" src="IMG/Out of home (21).png" loading="lazy" decoding="async"/></div>
-<div class="carousel-slide"><img class="slide-img" alt="Fotolivro — imagem 12" src="IMG/Out of home (22).png" loading="lazy" decoding="async"/></div>
-<div class="carousel-slide"><img class="slide-img" alt="Fotolivro — imagem 13" src="IMG/Out of home (23).png" loading="lazy" decoding="async"/></div>
+<div class="carousel-slide active"><img class="slide-img" alt="Fotolivro — imagem 1" src="IMG/foto1.JPG" loading="lazy" decoding="async"/></div>
+<div class="carousel-slide"><img class="slide-img" alt="Fotolivro — imagem 2" src="IMG/foto2.JPG" loading="lazy" decoding="async"/></div>
+<div class="carousel-slide"><img class="slide-img" alt="Fotolivro — imagem 2" src="IMG/foto3.JPG" loading="lazy" decoding="async"/></div>
+<div class="carousel-slide"><img class="slide-img" alt="Fotolivro — imagem 2" src="IMG/foto4.JPG" loading="lazy" decoding="async"/></div>
+<div class="carousel-slide"><img class="slide-img" alt="Fotolivro — imagem 2" src="IMG/foto5.JPG" loading="lazy" decoding="async"/></div>
+<div class="carousel-slide"><img class="slide-img" alt="Fotolivro — imagem 2" src="IMG/foto6.JPG" loading="lazy" decoding="async"/></div>
+<div class="carousel-slide"><img class="slide-img" alt="Fotolivro — imagem 2" src="IMG/foto7.JPG" loading="lazy" decoding="async"/></div>
+<div class="carousel-slide"><img class="slide-img" alt="Fotolivro — imagem 2" src="IMG/foto8.JPG" loading="lazy" decoding="async"/></div>
+<div class="carousel-slide"><img class="slide-img" alt="Fotolivro — imagem 2" src="IMG/foto9.JPG" loading="lazy" decoding="async"/></div>
+<div class="carousel-slide"><img class="slide-img" alt="Fotolivro — imagem 2" src="IMG/foto10.JPG" loading="lazy" decoding="async"/></div>
+<div class="carousel-slide"><img class="slide-img" alt="Fotolivro — imagem 2" src="IMG/foto11.JPG" loading="lazy" decoding="async"/></div>
 </div>
 </div>
 <div class="projeto-info">
@@ -292,8 +290,8 @@ O conceito “Quem entende de acabamento, não ignora o detalhe” relaciona o c
 </div>
 </article>
 
-<!-- 08 · TINDER -->
-<article class="projeto reveal">
+<!-- 08 · TINDER (sem-corte: mostra a imagem inteira) -->
+<article class="projeto sem-corte reveal">
 <div class="projeto-carousel">
 <div class="carousel-track">
 <div class="carousel-slide active"><img class="slide-img" alt="Campanha Tinder — imagem 1" src="IMG/tinder 1.png" loading="lazy" decoding="async"/></div>
@@ -449,6 +447,9 @@ O conceito “Quem entende de acabamento, não ignora o detalhe” relaciona o c
 
 <div class="certificado-card"><h3>Informática Empresarial</h3><p>All Net · 2022</p>
 <a class="btn-pdf pequeno" data-pdf="CERTIFICADOS/Infomatica Empresarial.pdf" data-titulo="Informática Empresarial" href="#"><svg width="14" height="14" aria-hidden="true"><use href="#ico-pdf"/></svg><span class="btn-pdf-texto">Abrir certificado</span></a></div>
+
+<div class="certificado-card"><h3>Compliance Prevenir, Identificar e Corrigir</h3><p>SENAI · 2026</p>
+<a class="btn-pdf pequeno" data-pdf="CERTIFICADOS/COMPLIANCE.pdf" data-titulo="Compliance Prevenir, Identificar e Corrigir" href="#"><svg width="14" height="14" aria-hidden="true"><use href="#ico-pdf"/></svg><span class="btn-pdf-texto">Abrir certificado</span></a></div>
 </div>
 </section>
 
@@ -700,6 +701,8 @@ O conceito “Quem entende de acabamento, não ignora o detalhe” relaciona o c
 
     // mídia do topo: vídeo (se houver) ou imagem
     modalImg.innerHTML = '';
+    // projetos com a classe "sem-corte" mostram a imagem inteira no modal
+    modalImg.classList.toggle('sem-corte', article.classList.contains('sem-corte'));
     const videoMp4 = (article.dataset.video || '').trim();
     const videoWebm = (article.dataset.videoWebm || '').trim();
 
