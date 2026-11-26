@@ -2068,14 +2068,34 @@ html.fonts-loading .conteudo-texto *{
   gap:10px;
 }
 
-/* ---------- projeto sem corte: mostra a imagem inteira (ex.: Tinder) ---------- */
+/* ---------- projeto sem corte: imagem inteira, preenchendo o card (ex.: Tinder) ---------- */
+.projeto.sem-corte .projeto-carousel{
+  background:transparent;
+}
+
+.projeto.sem-corte .carousel-track{
+  max-height:none;          /* a altura segue a proporção da imagem (o JS limita a largura) */
+  background:transparent;
+}
+
 .projeto.sem-corte .slide-img{
   object-fit:contain;
+  background:transparent;
+}
+
+/* janela (modal) do projeto sem corte: imagem inteira, sem faixas */
+.proj-modal-img.sem-corte{
+  background:transparent;
+  padding-top:8px;
 }
 
 .proj-modal-img.sem-corte img{
+  width:auto;
+  max-width:100%;
   height:auto;
-  max-height:340px;
+  max-height:360px;
+  margin:0 auto;
   object-fit:contain;
-  background:#efe5d3;
+  background:transparent;
+  border-radius:12px;
 }

@@ -290,7 +290,7 @@ O conceito “Quem entende de acabamento, não ignora o detalhe” relaciona o c
 </div>
 </article>
 
-<!-- 08 · TINDER (sem-corte: mostra a imagem inteira) -->
+<!-- 08 · TINDER (sem-corte: mostra a imagem inteira, preenchendo o card) -->
 <article class="projeto sem-corte reveal">
 <div class="projeto-carousel">
 <div class="carousel-track">
@@ -316,6 +316,10 @@ O conceito “Quem entende de acabamento, não ignora o detalhe” relaciona o c
 <h2>Minhas <span class="destaque">Habilidades</span></h2>
 </div>
 <div class="habilidades-fotos stagger-group">
+<img alt="Fotografia autoral 1" src="IMG/PHOTO 1.png" loading="lazy" decoding="async"/>
+<img alt="Fotografia autoral 2" src="IMG/PHOTO 3.png" loading="lazy" decoding="async"/>
+<img alt="Fotografia autoral 3" src="IMG/PHOTO 2.png" loading="lazy" decoding="async"/>
+<img alt="Fotografia autoral 4" src="IMG/PHOTO 4.JPG" loading="lazy" decoding="async"/>
 <img alt="Fotografia autoral 1" src="IMG/PHOTO 1.png" loading="lazy" decoding="async"/>
 <img alt="Fotografia autoral 2" src="IMG/PHOTO 3.png" loading="lazy" decoding="async"/>
 <img alt="Fotografia autoral 3" src="IMG/PHOTO 2.png" loading="lazy" decoding="async"/>
@@ -515,6 +519,7 @@ O conceito “Quem entende de acabamento, não ignora o detalhe” relaciona o c
 
   // carrossel automático dos projetos
   // - fixa a proporção do carrossel pela 1ª imagem (a página não muda de altura ao trocar)
+  // - projetos "sem-corte": o card fica exatamente do formato da imagem (sem bordas e sem cortar)
   // - carrega e DECODIFICA a próxima foto antes de mostrar (sem travada na troca)
   // - só roda enquanto o carrossel está visível na tela
   // - pula slides cuja imagem não carregou (evita mostrar imagem quebrada)
@@ -525,14 +530,33 @@ O conceito “Quem entende de acabamento, não ignora o detalhe” relaciona o c
     // proporção do carrossel = proporção da primeira imagem
     // (o 'load' fica sempre ligado: se a 1ª imagem for corrigida depois, a proporção é ajustada)
     const primeira = imgs[0];
+    const carousel = track.closest('.projeto-carousel');
+    const semCorte = !!track.closest('.projeto.sem-corte');
+
     function fixarProporcao() {
       if (primeira && primeira.naturalWidth) {
-        track.style.aspectRatio = primeira.naturalWidth + ' / ' + primeira.naturalHeight;
+        const w = primeira.naturalWidth;
+        const h = primeira.naturalHeight;
+        track.style.aspectRatio = w + ' / ' + h;
+
+        // projeto sem corte: limita a LARGURA (não a altura),
+        // assim o card fica exatamente do formato da imagem, sem bordas
+        if (semCorte && carousel) {
+          const alturaMax = Math.min(600, window.innerHeight * 0.8);
+          carousel.style.maxWidth = Math.round(alturaMax * w / h) + 'px';
+        }
       }
     }
     if (primeira) {
       primeira.addEventListener('load', fixarProporcao);
       if (primeira.complete) fixarProporcao();
+    }
+    if (semCorte) {
+      let tR;
+      window.addEventListener('resize', () => {
+        clearTimeout(tR);
+        tR = setTimeout(fixarProporcao, 200);
+      });
     }
 
     if (slides.length <= 1) return;
