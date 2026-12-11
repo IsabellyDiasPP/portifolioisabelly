@@ -299,6 +299,7 @@ O conceito “Quem entende de acabamento, não ignora o detalhe” relaciona o c
 <div class="projeto-carousel">
 <div class="carousel-track">
 <div class="carousel-slide active"><img class="slide-img" alt="Campanha Tinder — imagem 1" src="IMG/tinder 1.png" loading="lazy" decoding="async"/></div>
+
 <div class="carousel-slide"><img class="slide-img" alt="Campanha Tinder — imagem 3" src="IMG/tinder3.png" loading="lazy" decoding="async"/></div>
 <div class="carousel-slide"><img class="slide-img" alt="Campanha Tinder — imagem 1" src="IMG/tinder1.PNG" loading="lazy" decoding="async"/></div>
 <div class="carousel-slide"><img class="slide-img" alt="Campanha Tinder — imagem 2" src="IMG/tinder2.PNG" loading="lazy" decoding="async"/></div>
@@ -716,7 +717,7 @@ O conceito “Quem entende de acabamento, não ignora o detalhe” relaciona o c
 
   function criarBotao(href, texto, opcoes) {
     const a = document.createElement('a');
-    a.className = 'btn-pdf' + (opcoes && opcoes.site ? ' btn-site' : '');
+    a.className = 'btn-pdf'; // Antes era: 'btn-pdf' + (opcoes && opcoes.site ? ' btn-site' : '');
     a.href = href;
     a.target = '_blank';
     a.rel = 'noopener noreferrer';
